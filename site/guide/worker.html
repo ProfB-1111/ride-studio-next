@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Cloudflare: an empty Worker and storage · Ride Studio guide</title>
-<link rel="stylesheet" href="../css/setup.css?v=202612210400" />
+<link rel="stylesheet" href="../css/setup.css?v=202612311200" />
 <link rel="stylesheet" href="../css/guide.css?v=202612310500" />
 <link rel="manifest" href="../app.webmanifest" />
 <meta name="theme-color" content="#0e1714" />
@@ -19,16 +19,22 @@
   <aside class="g-side" id="g-side"></aside>
   <main class="guide g-main">
     <p class="g-crumb">Setup · step 4</p>
-    <h1><span class="n">4</span> Cloudflare: an empty Worker and storage</h1>
+    <h1><span class="n">4</span> Cloudflare: a new, empty Worker and storage</h1>
     <section class="step">
-    <p>A Worker is a small free program at Cloudflare that stores your rides and fetches your position from Garmin (or SPOT). You only make an empty one here; GitHub fills it in on the next step. Cloudflare sometimes renames buttons slightly; look for the closest match.</p>
+    <p>A Worker is a small free program at Cloudflare that stores your rides and fetches your position from Garmin (or SPOT). Here you make a <b>new, empty Worker</b> and a <b>new storage</b> for it, just for Ride Studio. GitHub fills them in on the next step. If you already have a Worker for something else, leave it alone. Cloudflare sometimes renames buttons slightly; look for the closest match.</p>
     <ol>
-      <li>Make a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a>.</li>
-      <li><b>Make the Worker:</b> left menu <b>Workers &amp; Pages</b> (under Compute) → <b>Create</b> → <b>Start with Hello World</b>. Name it <code>ride-studio</code> → <b>Deploy</b>.</li>
-      <li><b>Its address:</b> on the Worker's page, find its address (it ends in <code>.workers.dev</code>), copy it and paste it here:<br />
+      <li>Make a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a>, or sign in if you have one.</li>
+      <li><b>Make a new Worker:</b> left menu <b>Workers &amp; Pages</b> (under Compute) → <b>Create</b> → <b>Start with Hello World</b>. (Hello World is Cloudflare's name for an empty Worker. Ride Studio replaces it on the next step.) Name it <code>ride-studio</code> → <b>Deploy</b>.
+        <figure class="cf-shot" style="max-width:360px"><img src="../img/cloudflare-hello-world.png" width="720" height="851" alt="Cloudflare's Make something new page: a list of ways to start, with Start with Hello World! circled in orange." loading="lazy"><figcaption>Choose <b>Start with Hello World!</b></figcaption></figure></li>
+      <li><b>Its address:</b> on the new Worker's page, find its address (it ends in <code>.workers.dev</code>), copy it and paste it here:<br />
         <input id="worker" class="wide" placeholder="https://ride-studio.yourname.workers.dev" autocomplete="off" /></li>
-      <li><b>Make the storage:</b> left menu <b>Storage &amp; Databases</b> → <b>Workers KV</b> → <b>Create</b>. Name it <code>rides</code> → <b>Create</b>.</li>
-      <li><b>Its ID:</b> in the Workers KV list, copy the ID beside <b>rides</b> (32 letters and numbers) and paste it here:<br />
+      <li><b>Make a new storage:</b> left menu <b>Storage &amp; Databases</b> → <b>Workers KV</b> → <b>Create a KV namespace</b>. ("KV namespace" is Cloudflare's name for a storage.) Name it <code>rides</code> → <b>Create</b>.
+        <figure class="cf-shot" style="max-width:360px"><img src="../img/cloudflare-new-storage.png" width="720" height="233" alt="Cloudflare's Workers KV page, with the blue Create a KV namespace button circled in orange." loading="lazy"><figcaption>Choose <b>Create a KV namespace</b></figcaption></figure></li>
+      <li><b>Its ID:</b> Cloudflare now opens the new storage's own page. It's empty, and that's right. Tap the folder <b>KV</b> at the top left to go back to the list.
+        <figure class="cf-shot" style="max-width:360px"><img src="../img/cloudflare-kv-folder.png" width="720" height="169" alt="The top of the new storage's page in Cloudflare, with the KV folder at the top left circled in orange." loading="lazy"><figcaption>Tap <b>KV</b></figcaption></figure>
+        In the list, copy the <b>ID</b> beside your new <b>rides</b>. On a phone, tap and hold the ID, then choose <b>Copy</b>. On a computer, double-click it, then copy. The list may show only the start of the ID, but you still get all 32 letters and numbers.
+        <figure class="cf-shot" style="max-width:360px"><img src="../img/cloudflare-storage-id.png" width="720" height="155" alt="Cloudflare's list of storages with one called rides, and its ID circled in orange." loading="lazy"><figcaption>The ID beside <b>rides</b> (this one is made up)</figcaption></figure>
+        Paste it here:<br />
         <input id="kv" class="wide" placeholder="0123456789abcdef0123456789abcdef" autocomplete="off" /></li>
     </ol>
     <div class="step-check">
@@ -45,7 +51,7 @@
 <div id="toast" class="toast" hidden></div>
 <script src="../settings.js"></script>
 <script src="../js/guide.js?v=202612310900"></script>
-<script src="../js/setup.js?v=202612310900"></script>
+<script src="../js/setup.js?v=202612311200"></script>
 <script src="../js/feedback.js?v=202612200946"></script>
 <script src="../js/app.js?v=202612310300"></script>
 <script src="../js/feedback-button.js?v=202612310300"></script>
