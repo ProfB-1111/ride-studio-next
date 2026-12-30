@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ride Studio guide</title>
+<script>
+  // The setup guide is now a set of pages in guide/. Old links (bookmarks,
+  // Base Camp's, setup.html#s4 …) land on the matching page.
+  (function () {
+    var map = { s1: "copy.html", s2: "device.html", s3: "map.html", s4: "worker.html", s5: "connect.html", s6: "check.html", s7: "first-ride.html",
+      "secret-pic": "worker.html#secret-pic", autotrack: "recorded-tracks.html", updates: "updating.html", features: "everything.html", change: "change.html" };
+    var h = location.hash.slice(1);
+    location.replace("guide/" + (map[h] || "").replace(/#.*/, "") + location.search + (map[h] && map[h].indexOf("#") > 0 ? map[h].slice(map[h].indexOf("#")) : ""));
+  })();
+</script>
+</head>
+<body><p><a href="guide/">Open the Ride Studio guide</a></p></body>
+</html>
